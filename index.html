@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmo de Dijkstra - Explicação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-title">Algoritmo de Dijkstra</h1>
+                <p class="subtitle">Encontrando o caminho mais curto em grafos</p>
+                <div class="hero-decoration"></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="intro-section">
+                <div class="section-header">
+                    <h2>O que é o Algoritmo de Dijkstra?</h2>
+                    <div class="section-line"></div>
+                </div>
+                <p class="intro-text">
+                    O algoritmo de Dijkstra é um dos algoritmos mais importantes da ciência da computação, 
+                    desenvolvido pelo cientista da computação holandês Edsger W. Dijkstra em 1956. 
+                    Ele resolve o problema do caminho mais curto de fonte única em grafos com pesos não-negativos.
+                </p>
+            </section>
+
+            <section class="how-it-works">
+                <div class="section-header">
+                    <h2>Como Funciona?</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <div class="concept-icon">🎯</div>
+                        <h3>Objetivo</h3>
+                        <p>Encontrar o caminho de menor custo entre um vértice de origem e todos os outros vértices do grafo.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-icon">⚡</div>
+                        <h3>Estratégia</h3>
+                        <p>Utiliza uma abordagem gulosa (greedy), sempre escolhendo o vértice não visitado com menor distância.</p>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <div class="concept-icon">🔄</div>
+                        <h3>Processo</h3>
+                        <p>Atualiza iterativamente as distâncias mínimas até que todos os vértices sejam processados.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="algorithm-steps">
+                <div class="section-header">
+                    <h2>Passos do Algoritmo</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Inicialização</h3>
+                            <p>Defina a distância do vértice de origem como 0 e todas as outras distâncias como infinito. Marque todos os vértices como não visitados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Seleção</h3>
+                            <p>Selecione o vértice não visitado com a menor distância conhecida. Na primeira iteração, será o vértice de origem.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Atualização</h3>
+                            <p>Para cada vizinho não visitado do vértice atual, calcule a distância através do vértice atual. Se for menor que a distância conhecida, atualize-a.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Marcação</h3>
+                            <p>Marque o vértice atual como visitado. Um vértice visitado não será verificado novamente.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Repetição</h3>
+                            <p>Repita os passos 2-4 até que todos os vértices tenham sido visitados ou o vértice de destino tenha sido alcançado.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="characteristics">
+                <div class="section-header">
+                    <h2>Características Importantes</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="characteristics-grid">
+                    <div class="char-item">
+                        <h3>⏱️ Complexidade Temporal</h3>
+                        <p>O(V²) com implementação simples ou O((V + E) log V) com heap binário, onde V é o número de vértices e E o número de arestas.</p>
+                    </div>
+                    
+                    <div class="char-item">
+                        <h3>📊 Complexidade Espacial</h3>
+                        <p>O(V) para armazenar as distâncias e o conjunto de vértices não visitados.</p>
+                    </div>
+                    
+                    <div class="char-item">
+                        <h3>⚠️ Limitação</h3>
+                        <p>Funciona apenas com grafos que possuem pesos não-negativos nas arestas.</p>
+                    </div>
+                    
+                    <div class="char-item">
+                        <h3>✅ Garantia</h3>
+                        <p>Sempre encontra o caminho mais curto quando aplicado corretamente em grafos válidos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="applications">
+                <div class="section-header">
+                    <h2>Aplicações Práticas</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="applications-list">
+                    <div class="app-item">
+                        <div class="app-icon">🗺️</div>
+                        <div class="app-content">
+                            <h3>Sistemas de Navegação</h3>
+                            <p>GPS e aplicativos de mapas usam variações do algoritmo para encontrar rotas mais rápidas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="app-item">
+                        <div class="app-icon">🌐</div>
+                        <div class="app-content">
+                            <h3>Roteamento de Redes</h3>
+                            <p>Protocolos de roteamento em redes de computadores para encontrar caminhos eficientes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="app-item">
+                        <div class="app-icon">🎮</div>
+                        <div class="app-content">
+                            <h3>Jogos</h3>
+                            <p>Pathfinding para personagens não-jogáveis (NPCs) em jogos eletrônicos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="app-item">
+                        <div class="app-icon">📈</div>
+                        <div class="app-content">
+                            <h3>Análise de Redes Sociais</h3>
+                            <p>Encontrar conexões mais próximas entre pessoas em redes sociais.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="practical-example">
+                <div class="section-header">
+                    <h2>Exemplo Prático</h2>
+                    <div class="section-line"></div>
+                </div>
+                
+                <div class="example-description">
+                    <p>Vamos aplicar o algoritmo de Dijkstra em um grafo que representa distâncias entre cidades. 
+                    O objetivo é encontrar o caminho mais curto da cidade A para todas as outras cidades.</p>
+                </div>
+
+                <div class="example-container">
+                    <div class="graph-container">
+                        <h3>Grafo das Cidades</h3>
+                        <div class="graph-visualization">
+                            <svg id="graph-svg" width="600" height="400" viewBox="0 0 600 400">
+                                <!-- Arestas -->
+                                <line x1="100" y1="100" x2="200" y2="80" stroke="#ddd" stroke-width="3" class="edge" data-weight="4"/>
+                                <line x1="100" y1="100" x2="150" y2="200" stroke="#ddd" stroke-width="3" class="edge" data-weight="2"/>
+                                <line x1="200" y1="80" x2="300" y2="100" stroke="#ddd" stroke-width="3" class="edge" data-weight="3"/>
+                                <line x1="200" y1="80" x2="250" y2="180" stroke="#ddd" stroke-width="3" class="edge" data-weight="5"/>
+                                <line x1="150" y1="200" x2="250" y2="180" stroke="#ddd" stroke-width="3" class="edge" data-weight="1"/>
+                                <line x1="150" y1="200" x2="100" y2="300" stroke="#ddd" stroke-width="3" class="edge" data-weight="6"/>
+                                <line x1="250" y1="180" x2="350" y2="200" stroke="#ddd" stroke-width="3" class="edge" data-weight="2"/>
+                                <line x1="300" y1="100" x2="400" y2="120" stroke="#ddd" stroke-width="3" class="edge" data-weight="4"/>
+                                <line x1="300" y1="100" x2="350" y2="200" stroke="#ddd" stroke-width="3" class="edge" data-weight="3"/>
+                                <line x1="350" y1="200" x2="400" y2="120" stroke="#ddd" stroke-width="3" class="edge" data-weight="1"/>
+                                <line x1="100" y1="300" x2="200" y2="320" stroke="#ddd" stroke-width="3" class="edge" data-weight="3"/>
+                                <line x1="200" y1="320" x2="350" y2="200" stroke="#ddd" stroke-width="3" class="edge" data-weight="4"/>
+
+                                <!-- Pesos das arestas -->
+                                <text x="150" y="85" fill="#666" font-size="14" font-weight="bold" class="weight-label">4</text>
+                                <text x="115" y="155" fill="#666" font-size="14" font-weight="bold" class="weight-label">2</text>
+                                <text x="250" y="85" fill="#666" font-size="14" font-weight="bold" class="weight-label">3</text>
+                                <text x="220" y="135" fill="#666" font-size="14" font-weight="bold" class="weight-label">5</text>
+                                <text x="200" y="195" fill="#666" font-size="14" font-weight="bold" class="weight-label">1</text>
+                                <text x="115" y="255" fill="#666" font-size="14" font-weight="bold" class="weight-label">6</text>
+                                <text x="300" y="195" fill="#666" font-size="14" font-weight="bold" class="weight-label">2</text>
+                                <text x="350" y="105" fill="#666" font-size="14" font-weight="bold" class="weight-label">4</text>
+                                <text x="320" y="155" fill="#666" font-size="14" font-weight="bold" class="weight-label">3</text>
+                                <text x="375" y="165" fill="#666" font-size="14" font-weight="bold" class="weight-label">1</text>
+                                <text x="150" y="315" fill="#666" font-size="14" font-weight="bold" class="weight-label">3</text>
+                                <text x="275" y="265" fill="#666" font-size="14" font-weight="bold" class="weight-label">4</text>
+
+                                <!-- Vértices -->
+                                <circle cx="100" cy="100" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-A"/>
+                                <circle cx="200" cy="80" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-B"/>
+                                <circle cx="300" cy="100" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-C"/>
+                                <circle cx="400" cy="120" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-D"/>
+                                <circle cx="150" cy="200" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-E"/>
+                                <circle cx="250" cy="180" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-F"/>
+                                <circle cx="350" cy="200" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-G"/>
+                                <circle cx="100" cy="300" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-H"/>
+                                <circle cx="200" cy="320" r="25" fill="#667eea" stroke="white" stroke-width="3" class="vertex" id="vertex-I"/>
+
+                                <!-- Labels dos vértices -->
+                                <text x="100" y="108" fill="white" font-size="16" font-weight="bold" text-anchor="middle">A</text>
+                                <text x="200" y="88" fill="white" font-size="16" font-weight="bold" text-anchor="middle">B</text>
+                                <text x="300" y="108" fill="white" font-size="16" font-weight="bold" text-anchor="middle">C</text>
+                                <text x="400" y="128" fill="white" font-size="16" font-weight="bold" text-anchor="middle">D</text>
+                                <text x="150" y="208" fill="white" font-size="16" font-weight="bold" text-anchor="middle">E</text>
+                                <text x="250" y="188" fill="white" font-size="16" font-weight="bold" text-anchor="middle">F</text>
+                                <text x="350" y="208" fill="white" font-size="16" font-weight="bold" text-anchor="middle">G</text>
+                                <text x="100" y="308" fill="white" font-size="16" font-weight="bold" text-anchor="middle">H</text>
+                                <text x="200" y="328" fill="white" font-size="16" font-weight="bold" text-anchor="middle">I</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-demo">
+                        <h3>Demonstração do Algoritmo</h3>
+                        <div class="demo-controls">
+                            <button id="start-demo" class="demo-btn">Iniciar Demonstração</button>
+                            <button id="next-step" class="demo-btn" disabled>Próximo Passo</button>
+                            <button id="reset-demo" class="demo-btn">Reiniciar</button>
+                        </div>
+                        
+                        <div class="current-step">
+                            <h4>Passo Atual:</h4>
+                            <p id="step-description">Clique em "Iniciar Demonstração" para começar</p>
+                        </div>
+
+                        <div class="distances-table">
+                            <h4>Distâncias Mínimas de A:</h4>
+                            <table id="distances-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cidade</th>
+                                        <th>Distância</th>
+                                        <th>Visitado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-vertex="A">
+                                        <td>A</td>
+                                        <td class="distance">0</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="B">
+                                        <td>B</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="C">
+                                        <td>C</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="D">
+                                        <td>D</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="E">
+                                        <td>E</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="F">
+                                        <td>F</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="G">
+                                        <td>G</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="H">
+                                        <td>H</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                    <tr data-vertex="I">
+                                        <td>I</td>
+                                        <td class="distance">∞</td>
+                                        <td class="visited">Não</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 - Explicação do Algoritmo de Dijkstra</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
